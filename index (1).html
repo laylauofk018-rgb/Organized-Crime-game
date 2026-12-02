@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هل المجرم يُولد أم تصنعه الظروف؟</title>
+<style>
+:root{--dk:#131D25;--sl:#34454D;--cr:#EFE8D2;--paper:#F1E6CC;--red:#B3262E;--ink:#1B1B1B;--sg:#8FA6AE;--ok:#2F6B4F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--sl);color:var(--ink);line-height:1.7;
+background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px}
+header{background:var(--dk);color:var(--cr);text-align:center;padding:18px 14px 14px;clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);padding-bottom:34px}
+header small{color:var(--sg);display:block}
+header h1{margin:4px 0 0;font-size:1.55rem}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.bar{height:10px;background:#0c141a;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar>i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.meta{display:flex;justify-content:space-between;color:var(--cr);font-size:.9rem}
+.card{background:var(--paper);border-radius:6px;padding:18px;margin:14px 0;box-shadow:5px 6px 0 rgba(0,0,0,.35);position:relative}
+.card:before{content:"";position:absolute;top:-8px;right:50%;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:1px 2px 2px rgba(0,0,0,.5)}
+h2{margin:6px 0 8px;color:#8E1B22;font-size:1.25rem}
+.tag{display:inline-block;background:var(--red);color:#fff;border-radius:20px;padding:1px 12px;font-size:.85rem}
+.story{background:#fff8e6;border-right:5px solid var(--red);padding:10px 14px;margin:10px 0;border-radius:4px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid #cdbf9c;border-radius:8px;padding:10px 14px;margin:8px 0;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--red);transform:translateX(-3px)}
+.opt.good{background:#dff0e5;border-color:var(--ok)}
+.opt.bad{background:#f7d9d9;border-color:var(--red)}
+.opt:disabled{cursor:default}
+.go{background:var(--red);color:#fff;border:0;border-radius:8px;padding:11px 22px;font-size:1.05rem;margin-top:10px}
+.go.alt{background:var(--dk)}
+.fb{display:none;margin-top:10px;padding:10px 14px;border-radius:6px;background:#fff;border:1px dashed var(--red)}
+.fb.show{display:block}
+.menu .opt{font-size:1.05rem}
+.big{font-size:3rem;text-align:center}
+.pts{background:var(--dk);color:var(--cr);border-radius:20px;padding:2px 14px;font-weight:bold}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair .opt{margin:3px 0;font-size:.95rem}
+.sel{outline:3px solid #d9a441}
+.done{opacity:.45;pointer-events:none}
+footer{color:var(--sg);text-align:center;font-size:.85rem;padding:16px}
+.tape{height:14px;background:repeating-linear-gradient(-45deg,#f0b323 0 14px,#1a1a1a 14px 28px);margin:0}
+</style>
+</head>
+<body>
+<header>
+<small>جامعة الخرطوم · كلية الآداب · قسم علم النفس · علم النفس الجنائي</small>
+<h1>هل المجرم يُولد أم تصنعه الظروف؟</h1>
+<small>الجريمة المنظمة · معرض قسم علم النفس</small>
+</header>
+<div class="tape"></div>
+<div class="wrap">
+ <div class="meta"><span id="step">ابدأ</span><span class="pts">⭐ <b id="score">0</b> نقطة</span></div>
+ <div class="bar"><i id="prog"></i></div>
+ <div id="stage"></div>
+</div>
+<footer>إعداد طالبات المستوى الرابع · إشراف د. أسماء سراج الدين فتح الرحمن<br>حضوركم يسعدنا، ومشاركتكم تثري المعرفة.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+let score=0, idx=0;
+
+/* ---------- content ---------- */
+const STEPS=[
+ {type:'case', title:'حلّل الشخصية الإجرامية', tag:'النشاط الأساسي',
+  story:'شاب عمره 19 سنة انضم لعصابة بتتاجر في المخدرات. نشأ في بيئة فيها عنف، وكان بيعاني من التهميش، وبعد انضمامه للعصابة بقى يحس بالقوة والانتماء.',
+  qs:[
+   {q:'شنو العامل النفسي الممكن يكون ساهم في انضمامه؟',o:['الحاجة للقوة والانتماء بعد الشعور بالتهميش','الذكاء الزائد فقط','لا يوجد أي عامل نفسي'],a:0,
+    f:'الحاجة للقوة والانتماء من الدوافع النفسية التي تستغلها الجماعات الإجرامية.'},
+   {q:'هل البيئة الاجتماعية ممكن تؤثر في السلوك الإجرامي؟',o:['نعم، قد تؤثر لكنها لا تحدده','لا، السلوك وراثي فقط','نعم، وتحدده بصورة حتمية'],a:0,
+    f:'العنف والتهميش وصحبة السوء قد تهيئ البيئة، لكنها لا تجعل النتيجة حتمية.'},
+   {q:'هل كل شخص نشأ في بيئة إجرامية بالضرورة يصبح مجرمًا؟',o:['نعم، بالضرورة','لا، ليس بالضرورة','فقط إذا كان فقيرًا'],a:1,
+    f:'كثيرون ينشأون في بيئات صعبة ولا ينحرفون، فالعوامل تسهم ولا تحدد.'}],
+  end:'الإجابة العلمية المختصرة: العوامل النفسية والاجتماعية قد تسهم في السلوك الإجرامي، لكنها لا تحدده بصورة حتمية.'},
+
+ {type:'tf', title:'صح أم خطأ؟', tag:'نشاط سريع',
+  qs:[
+   {q:'الجريمة المنظمة تعتمد غالبًا على التخطيط وتقسيم الأدوار.',a:true,f:'صح: من خصائصها الاستمرارية والتخطيط المسبق وتقسيم الأدوار.'},
+   {q:'كل شخص ينتمي لعصابة يعاني من اضطراب نفسي.',a:false,f:'خطأ: الانتماء للعصابة لا يعني بالضرورة وجود اضطراب نفسي.'},
+   {q:'الفقر وحده يؤدي إلى الجريمة المنظمة.',a:false,f:'خطأ: هي نتيجة تفاعل عوامل اقتصادية واجتماعية ونفسية وأمنية، ولا يكفي عامل واحد.'},
+   {q:'الجريمة المنظمة قد تستغل حاجة الأفراد للمال والانتماء.',a:true,f:'صح: تستغل الجماعات الحاجة الاقتصادية والنفسية لاستقطاب الأفراد.'},
+   {q:'غسل الأموال من صور الجريمة المنظمة.',a:true,f:'صح: هو إخفاء المصدر غير المشروع للأموال وإظهارها كأنها مشروعة.'}]},
+
+ {type:'case', title:'هل تستطيع كشف الجريمة؟', tag:'قضية 1',
+  story:'مجموعة من الأشخاص تستدرج الشباب للعمل خارج البلاد، ثم تصادر جوازات سفرهم، وتجبرهم على العمل دون أجر.',
+  qs:[{q:'ما نوع الجريمة؟',o:['الاتجار بالبشر','غسل الأموال','تهريب المخدرات'],a:0,f:'الاتجار بالبشر: تجنيد الأشخاص بالخداع أو الإكراه بغرض استغلالهم.'}]},
+ {type:'case', title:'هل تستطيع كشف الجريمة؟', tag:'قضية 2',
+  story:'محل تجاري صغير تدخل حسابه مبالغ ضخمة كل يوم رغم أنه شبه فارغ من الزبائن، وصاحبه يقول إنها أرباح مشروع قانوني.',
+  qs:[{q:'ما نوع الجريمة؟',o:['الاتجار بالبشر','غسل الأموال','تهريب المخدرات'],a:1,f:'غسل الأموال: إخفاء المصدر غير المشروع للأموال وإظهارها كأنها ناتجة عن نشاط قانوني.'}]},
+ {type:'case', title:'هل تستطيع كشف الجريمة؟', tag:'قضية 3',
+  story:'شبكة تنقل شحنات مخبأة من دولة إلى أخرى، ثم توزعها على وسطاء محليين يبيعونها بالقطعة.',
+  qs:[{q:'ما نوع الجريمة؟',o:['الاتجار بالبشر','غسل الأموال','تهريب المخدرات'],a:2,f:'الاتجار بالمخدرات: نقل المخدرات وتهريبها وتوزيعها عبر شبكات منظمة.'}]},
+
+ {type:'case', title:'اختار النهاية', tag:'قصة تفاعلية',
+  story:'أحمد شاب عاطل عن العمل، اتعرف على مجموعة عرضت عليه مبلغًا كبيرًا مقابل توصيل حقيبة لشخص مجهول. المجموعة طلبت منه ما يسأل عن محتويات الحقيبة.',
+  qs:[{q:'لو كنت مكان أحمد، حتعمل شنو؟',o:['أوافق عشان محتاج المال','أرفض وأبلغ الجهات المختصة','أوافق لكن أحاول أعرف محتويات الحقيبة'],a:1,
+   f:'الأفضل الرفض والإبلاغ. الجماعات الإجرامية تستخدم الحاجة الاقتصادية لاستقطاب الشباب، وكثيرون يبدأون بمهمة تبدو بسيطة ثم يصبحون جزءًا من الشبكة ولا يستطيعون الخروج.',
+   anyok:true}]},
+
+ {type:'map', title:'خريطة شبكة الجريمة المنظمة', tag:'اربط الدور بوظيفته',
+  roles:[['قائد الشبكة','يضع الخطة ويتخذ القرارات الكبرى'],['مسؤول التمويل','يدير الأموال ويخفي مصدرها'],['مسؤول النقل','ينقل البضائع أو الأشخاص عبر الحدود'],
+         ['مسؤول التجنيد','يستقطب أفرادًا جددًا للشبكة'],['الوسيط','حلقة وصل بين الشبكة والأطراف الخارجية']],
+  end:'الجريمة المنظمة ليست فردًا ارتكب جريمة، بل شبكة فيها تنظيم وتوزيع للأدوار.'}
+];
+let sub=0;
+
+/* ---------- engine ---------- */
+function setProg(){ $('#prog').style.width=(idx/STEPS.length*100)+'%'; $('#step').textContent= idx<STEPS.length?`المرحلة ${idx+1} من ${STEPS.length}`:'النتيجة'; $('#score').textContent=score; }
+function start(){
+ idx=0;score=0;sub=0;setProg();
+ $('#stage').innerHTML=`<div class="card"><div class="big">🕵️</div><h2>هل المجرم يُولد أم تصنعه الظروف؟</h2>
+ <p>${STEPS.length} مراحل قصيرة: حلّل شخصية، جاوب صح أم خطأ، اكشف 3 قضايا، اختار نهاية القصة، وركّب شبكة إجرامية. اجمع النقاط واحصل على لقبك!</p>
+ <button class="go" onclick="show()">ابدأ التحقيق ⟵</button></div>`;
+}
+function next(){ idx++; sub=0; setProg(); idx<STEPS.length?show():result(); }
+function show(){
+ const s=STEPS[idx]; setProg();
+ if(s.type==='map') return showMap(s);
+ const q=s.qs[sub], total=s.qs.length;
+ let h=`<div class="card"><span class="tag">${s.tag}</span><h2>${s.title}</h2>`;
+ if(s.story) h+=`<div class="story">${s.story}</div>`;
+ h+=`<b>${total>1?`(${sub+1}/${total}) `:''}${q.q}</b><div id="opts">`;
+ if(s.type==='tf') h+=`<button class="opt" onclick="pick(true)">✅ صح</button><button class="opt" onclick="pick(false)">❌ خطأ</button>`;
+ else q.o.forEach((o,i)=>h+=`<button class="opt" onclick="pick(${i})">${o}</button>`);
+ h+=`</div><div class="fb" id="fb"></div><div id="nx"></div></div>`;
+ $('#stage').innerHTML=h;
+}
+function pick(v){
+ const s=STEPS[idx], q=s.qs[sub];
+ const right = s.type==='tf' ? (v===q.a) : (q.anyok ? true : v===q.a);
+ const btns=[...document.querySelectorAll('#opts .opt')]; btns.forEach(b=>b.disabled=true);
+ const correctIdx = s.type==='tf' ? (q.a?0:1) : q.a;
+ const chosenIdx = s.type==='tf' ? (v?0:1) : v;
+ if(!q.anyok){ btns[correctIdx].classList.add('good'); if(chosenIdx!==correctIdx) btns[chosenIdx].classList.add('bad'); }
+ else { btns[chosenIdx].classList.add(chosenIdx===q.a?'good':'bad'); btns[q.a].classList.add('good'); }
+ const pts = q.anyok ? (chosenIdx===q.a?10:3) : (right?10:0); score+=pts; $('#score').textContent=score;
+ const msg = q.anyok ? (chosenIdx===q.a?'قرار شجاع! ':'فكّر مرة ثانية. ') : (right?'أحسنت! ':'ليس تمامًا. ');
+ const fb=$('#fb'); fb.classList.add('show'); fb.innerHTML=`<b>${msg}</b>${q.f}`;
+ const last = sub===s.qs.length-1;
+ $('#nx').innerHTML=`<button class="go" onclick="${last?'endStep()':'nextQ()'}">${last?'التالي ⟵':'السؤال التالي ⟵'}</button>`;
+}
+function nextQ(){ sub++; show(); }
+function endStep(){
+ const s=STEPS[idx];
+ if(s.end){ $('#stage').innerHTML=`<div class="card"><span class="tag">الخلاصة</span><h2>${s.title}</h2><p>${s.end}</p><button class="go" onclick="next()">التالي ⟵</button></div>`; }
+ else next();
+}
+/* matching game */
+let mSel=null, mDone=0;
+function showMap(s){
+ mSel=null; mDone=0;
+ const roles=s.roles.map((r,i)=>[r[0],i]); const funcs=s.roles.map((r,i)=>[r[1],i]).sort(()=>Math.random()-.5);
+ $('#stage').innerHTML=`<div class="card"><span class="tag">${s.tag}</span><h2>${s.title}</h2><p>اضغط على الدور ثم على وظيفته المناسبة.</p>
+ <div class="pair"><div id="L">${roles.map(r=>`<button class="opt" data-i="${r[1]}" onclick="mPick(this,'L')">${r[0]}</button>`).join('')}</div>
+ <div id="R">${funcs.map(r=>`<button class="opt" data-i="${r[1]}" onclick="mPick(this,'R')">${r[0]}</button>`).join('')}</div></div>
+ <div class="fb" id="fb"></div><div id="nx"></div></div>`;
+}
+function mPick(b,side){
+ if(side==='L'){ document.querySelectorAll('#L .opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); mSel=b; return; }
+ if(!mSel) return;
+ if(mSel.dataset.i===b.dataset.i){ mSel.classList.add('good','done'); b.classList.add('good','done'); mSel.classList.remove('sel'); score+=10; mDone++; $('#score').textContent=score; mSel=null;
+   if(mDone===STEPS[idx].roles.length){ const fb=$('#fb'); fb.classList.add('show'); fb.innerHTML='<b>أحسنت! </b>'+STEPS[idx].end; $('#nx').innerHTML='<button class="go" onclick="next()">شاهد نتيجتك ⟵</button>'; } }
+ else { b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),600); }
+}
+function result(){
+ const max=3*10+5*10+3*10+10+5*10; const pct=Math.round(score/max*100);
+ const t = pct>=85?['🏅','محقق خبير','فهمت كيف تتحول الجريمة إلى نشاط منظم!']:pct>=60?['🔎','محقق ماهر','أنت قريب جدًا من الإلمام بالموضوع.']:['🧩','محقق مبتدئ','ما زال أمامك الكثير، زوروا لوحة البوستر لتتعرفوا أكثر.'];
+ $('#stage').innerHTML=`<div class="card"><div class="big">${t[0]}</div><h2>لقبك: ${t[1]}</h2><p>${t[2]}</p><p>نقاطك: <b>${score}</b> من ${max} (${pct}%)</p>
+ <div class="story"><b>الرسالة الأخيرة:</b> العوامل النفسية والاجتماعية قد تسهم في السلوك الإجرامي، لكنها لا تحدده بصورة حتمية، وأنت من يقرر.</div>
+ <button class="go" onclick="start()">العب مرة ثانية ↺</button></div>`;
+ $('#prog').style.width='100%'; $('#step').textContent='النتيجة';
+}
+start();
+</script>
+</body>
+</html>
